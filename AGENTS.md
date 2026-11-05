@@ -41,7 +41,7 @@ Keep one canonical dotfiles repo on the laptop and distribute changes to other m
 
 ## Machine-specific behavior
 - VBox Kali VM may need:
-  - `/media/kali-Shared/tools` added to `PATH`
+  - `/media/sf_kali-Shared/tools` added to `PATH`
 ~~  - host-only SSH or equivalent non-exposed management path~~
 
 ## VS Code / IDE use
