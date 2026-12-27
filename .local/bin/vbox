@@ -2,9 +2,9 @@
 # vbox -- start VirtualBox (host only) with the Qt accessibility crash workaround.
 #
 #   vbox                 open the VirtualBox manager
-#   vbox <vm> [<vm>...]  start VMs detached (--type separate): the VM runs in
-#                        VBoxHeadless, so a GUI crash does not kill the guest.
-#                        Reattach by starting it again from the manager.
+#   vbox <vm> [<vm>...]  start VMs in normal mode (--type gui). The shared
+#                        clipboard does not work in "separate" (detached) mode.
+#                        Downside: a GUI crash also kills the guest.
 #
 # Workaround: VirtualBox 7.2 / Qt 6 SIGSEGV in QWidget::accessibleName(this=NULL)
 # when the host screen work area changes (dock unplug, monitor off, scale change)
@@ -27,5 +27,5 @@ case "$1" in
 esac
 
 for vm in "$@"; do
-    VBoxManage startvm "$vm" --type=separate --putenv="$A11Y_OFF"
+    VBoxManage startvm "$vm" --type=gui --putenv="$A11Y_OFF"
 done
